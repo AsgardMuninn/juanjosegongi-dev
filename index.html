@@ -143,7 +143,11 @@
     document.documentElement.lang = l;
     document.querySelectorAll('.i18n-en').forEach(function(el){el.classList.toggle('hidden', l!=='en')});
     document.querySelectorAll('.i18n-es').forEach(function(el){el.classList.toggle('hidden', l!=='es')});
+    try{localStorage.setItem('lang', l)}catch(e){}
   }
+  var savedLang = null;
+  try{savedLang = localStorage.getItem('lang')}catch(e){}
+  if (savedLang === 'es') setLang('es');
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
